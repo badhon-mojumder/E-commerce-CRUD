@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:product_collection/controllers/product_controller.dart';
+import 'package:product_collection/screens/add_product_page.dart';
+import 'package:product_collection/screens/update_product_page.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key});
@@ -21,8 +23,6 @@ class _ProductPageState extends State<ProductPage> {
     await productController.getProduct();
     setState(() {});
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +110,17 @@ class _ProductPageState extends State<ProductPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             IconButton(
-                              onPressed: () {},
+                              onPressed: () async{
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => UpdateProductPage(
+                                      product: product,
+                                    ),
+                                  ),
+                                );
+                                await fetchProduct();
+                              },
                               icon: Icon(
                                 Icons.edit,
                                 color: Colors.deepOrange,
@@ -137,10 +147,14 @@ class _ProductPageState extends State<ProductPage> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.amber,
         foregroundColor: Colors.pink,
-        onPressed: () {
-
+        onPressed: () async {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddProductPage()),
+          );
+          await fetchProduct();
         },
-        child: Icon(Icons.add,size: 30,),
+        child: Icon(Icons.add, size: 30),
       ),
     );
   }

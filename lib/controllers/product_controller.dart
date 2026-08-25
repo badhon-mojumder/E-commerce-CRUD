@@ -44,7 +44,7 @@ class ProductController {
   }
 
   Future<bool> updateProduct(Data data, String productId) async {
-    final response = await http.put(
+    final response = await http.post(
       Uri.parse(Urls.updateProduct(productId)),
       headers: {
         'Content-Type': 'application/json',
@@ -59,7 +59,6 @@ class ProductController {
         "TotalPrice": data.totalPrice,
       }),
     );
-
     if (response.statusCode == 200 || response.statusCode == 201) {
       return true;
     } else {
@@ -68,7 +67,7 @@ class ProductController {
   }
 
   Future<bool> deleteProduct(String productId) async {
-    final response = await http.delete(
+    final response = await http.get(
       Uri.parse(Urls.deleteProduct(productId)),
     );
 

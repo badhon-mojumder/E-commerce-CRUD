@@ -110,13 +110,12 @@ class _ProductPageState extends State<ProductPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             IconButton(
-                              onPressed: () async{
+                              onPressed: () async {
                                 await Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => UpdateProductPage(
-                                      product: product,
-                                    ),
+                                    builder: (context) =>
+                                        UpdateProductPage(product: product),
                                   ),
                                 );
                                 await fetchProduct();
@@ -129,7 +128,30 @@ class _ProductPageState extends State<ProductPage> {
                             ),
 
                             IconButton(
-                              onPressed: () {},
+                              onPressed: () async {
+                                bool result = await productController
+                                    .deleteProduct(product.sId!);
+
+                                if (result == true) {
+                                  await fetchProduct();
+
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Product deleted successfully!',
+                                      ),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text('Product delete failed!'),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
+                              },
                               icon: Icon(
                                 Icons.delete,
                                 color: Colors.red,
